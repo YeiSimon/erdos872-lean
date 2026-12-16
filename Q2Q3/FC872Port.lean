@@ -13,7 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Port of `FormalConjectures/ErdosProblems/872.lean` game definitions
@@ -27,6 +29,8 @@ Lean `v4.28.0` independently of `Erdos872R177`.
 Adds `Erdos872.L_S` for the Shortener-first minimax value using the same
 `gameValueAux` recursion.
 -/
+
+@[expose] public section
 
 open Filter
 
@@ -143,6 +147,15 @@ def L (n : ℕ) : ℕ := gameLength (startPos n)
 
 /-- The Erdős primitive-set game length on $\{2, \dots, n\}$ when Shortener moves first. -/
 def L_S (n : ℕ) : ℕ := gameValueAux (startPos n).pool.card false (startPos n)
+
+/-- The exponential tower $E_0 = 1$, $E_{k+1} = e^{E_k}$. -/
+def towerE : ℕ → ℝ
+  | 0 => 1
+  | k + 1 => Real.exp (towerE k)
+
+/-- The iterated-logarithm index $\log^* n$: the least $k \in \mathbb{N}$ such that
+$n \le E_k$. -/
+def logStar (n : ℕ) : ℕ := sInf {k : ℕ | (n : ℝ) ≤ towerE k}
 
 end
 

@@ -1,8 +1,10 @@
-import Mathlib
-import ThmA.Mertens
-import ThmA.Numeric
-import Erdos872R177.A3.DensePrefixTail
-import Erdos872R177.A3.FinitePrimeMoment
+module
+
+public import Mathlib
+public import ThmA.Mertens
+public import ThmA.Numeric
+public import Erdos872R177.A3.DensePrefixTail
+public import Erdos872R177.A3.FinitePrimeMoment
 
 /-!
 # E5: the large-prefix tail with explicit constants (Erdős 872 Theorem A, Lemma 2.2)
@@ -34,6 +36,8 @@ Proof skeleton (mirrors `Erdos872.A3.eventually_largeAKSet_card_le`):
 4. `exp((1/2)·(log log B + 551/100)) = (√2)^r·√(log L)·e^{551/200} ≤ 16·√2^r·√(log L)`,
    and `√2^r·(2/3)^r = (2√2/3)^r = rhoThmA^r`.
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.ThmA
 

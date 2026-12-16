@@ -1,9 +1,11 @@
-import Mathlib
-import ThmA.Tower
-import ThmA.Numeric
-import ThmA.Master
-import ThmA.OneLevel
-import ThmA.Iterate
+module
+
+public import Mathlib
+public import ThmA.Tower
+public import ThmA.Numeric
+public import ThmA.Master
+public import ThmA.OneLevel
+public import ThmA.Iterate
 
 /-!
 # F8/E10: depth bookkeeping and the final Theorem A
@@ -27,6 +29,8 @@ Structure (depth bookkeeping):
   the two error sums are at most `(7/8)·2^{-r}` and `(1/8)·2^{-r}`, hence
   `M₁(n) ≤ 2·2^{-r}`, i.e. `L n ≤ 2n / 2^{k/4}`.
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.ThmA
 

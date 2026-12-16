@@ -1,4 +1,6 @@
-import FormalConjectures.ErdosProblems.«872»
+module
+
+public import FormalConjectures.ErdosProblems.«872»
 
 /-!
 # Erdős Problem 872: every play of the primitive-set game lasts at least π(n) moves
@@ -21,6 +23,8 @@ import FormalConjectures.ErdosProblems.«872»
 No strategy is used: the bound holds for every play, so it is also a floor for the Shortener-first
 value. It gives `L n = Ω(n / log n)`, not the linear bound that part (i) asks for.
 -/
+
+@[expose] public section
 
 namespace OMA.Erdos872PrimeFloor
 

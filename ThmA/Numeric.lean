@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The exponent `κ` and elementary numeric helpers
@@ -9,6 +11,8 @@ import Mathlib
 used; they reduce to the exact rational power comparisons `(8/9)^11 > 1/4`
 (i.e. `2^35 > 3^22`) and `(8/9)^125 < 1/2^21` (i.e. `3^250 > 2^396`).
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.ThmA
 
@@ -77,7 +81,10 @@ theorem kappa_gt : (21 : ℝ) / 250 < kappaThmA := by
   have hl2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num : (1 : ℝ) < 2)
   have hpow : rhoThmA ^ 250 < (1 : ℝ) / 2 ^ 21 := by
     rw [show ((250 : ℕ) = 2 * 125) by norm_num, pow_mul, rho_sq, div_pow]
-    norm_num
+    have hnat : (8 : ℕ) ^ 125 * 2 ^ 21 < 9 ^ 125 := by decide
+    have hreal : ((8 : ℝ) ^ 125) * ((2 : ℝ) ^ 21) < (9 : ℝ) ^ 125 := by exact_mod_cast hnat
+    rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+    linarith
   have hpos : (0 : ℝ) < rhoThmA ^ 250 := pow_pos rho_pos 250
   have hlog : Real.log (rhoThmA ^ 250) < Real.log ((1 : ℝ) / 2 ^ 21) :=
     Real.log_lt_log hpos hpow

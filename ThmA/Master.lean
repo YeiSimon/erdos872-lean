@@ -1,7 +1,9 @@
-import Mathlib
-import ThmA.SmallPrefix
-import Erdos872R177.ConcreteSweep
-import Erdos872R177.TailSup
+module
+
+public import Mathlib
+public import ThmA.SmallPrefix
+public import Erdos872R177.ConcreteSweep
+public import Erdos872R177.TailSup
 
 /-!
 # E1: the finite master inequality, pointwise in `N`
@@ -22,6 +24,8 @@ the effective-rate development :
 * `robustTailSup_le_one` — the `M ≤ 1` input: `V_b(N) ≤ N` (`V_le`) forces
   `M_b(A) ≤ 1` for every `A`.
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.ThmA
 

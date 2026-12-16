@@ -1,5 +1,7 @@
-import OMA.PrimeFloor
-import OMA.Q2Q3Lower
+module
+
+public import OMA.PrimeFloor
+public import OMA.Q2Q3Lower
 
 /-!
 # Axiom audit for `OMA.PrimeFloor` and `OMA.Q2Q3Lower`
@@ -8,6 +10,8 @@ Verifies that all exported theorems on `FormalConjectures.ErdosProblems.«872»`
 depend only on the three standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 -/
+
+@[expose] public section
 
 #print axioms OMA.Erdos872PrimeFloor.card_primes_le_of_maximal
 #print axioms OMA.Erdos872PrimeFloor.primeCount_le_L

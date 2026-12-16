@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # E9: the tail-supremum unrolling (Lemma 3.2 of the effective-rate proof)
@@ -11,6 +13,8 @@ Abstract iteration lemma: if a real sequence `S` satisfies the one-level step
 Together with the opening-budget series bound `∑_{j<r} (j+2)/2^j ≤ 6` this is
 Lemma 3.2 used in §5 (Theorem A).
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.ThmA
 

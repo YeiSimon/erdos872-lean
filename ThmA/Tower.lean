@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The exponential tower and the iterated-logarithm index `logStar`
@@ -7,6 +9,8 @@ import Mathlib
 `logStar n` is the least `k` with `n ≤ E_k`, so `E_{k-1} < n ≤ E_k` for
 `k = logStar n ≥ 1`; this is the `log*` of the effective-rate proof §5.
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.ThmA
 

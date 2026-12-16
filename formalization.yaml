@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 872: Effective Rate and Prime-Band Bounds for the Primitive-Set Saturation Game"
+  description: >-
+    Lean 4 formalization of four explicit quantitative bounds for Erdős Problem 872, the two-player
+    primitive-set saturation game on {2, ..., n} where Prolonger maximizes and Shortener minimizes
+    the final cardinality of a claimed primitive (division-free) subset. Using the exact minimax
+    game definitions from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/872.lean)
+    for the Prolonger-first game length L(n) together with its Shortener-first counterpart L_S(n)
+    and the iterated-logarithm index logStar n (least k with n <= E_k, where E_0 = 1 and
+    E_{k+1} = exp(E_k)), we prove four results:
+    (1) Prolonger-first prime-band lower bound (Proposition 7.1): for every n >= 36,
+    L(n) >= pi(n) + floor((pi(n/3) - pi(n/6)) / 2), proved via a unified (u, v, S) prime-band race
+    argument with top prime powers (opening at 6 with u = 3, v = 2).
+    (2) Shortener-first prime-band lower bound (sharpened Proposition 8.2): for every n >= 36,
+    L_S(n) >= pi(n) + floor((pi(n/5) - pi(n/6) - 1) / 2), proved by case-splitting on Shortener's
+    opening move (x = 2, x = 3, 6 | x, or otherwise) and reducing each branch to the same race
+    invariant.
+    (3) Effective upper bound for L(n) = o(n) (Theorem A): for every n with logStar n >= 16,
+    L(n) <= 2 * n / 2^(floor(logStar n / 4)), replacing asymptotic bounds on the robust game value
+    V_1(n) of Om Buddhdev's Erdos872R177 formalization with an explicit Mertens sum bound, an
+    explicit Rankin tail at q = 3/2, and an explicit exponential-tower recursion.
+    (4) Effective upper bound for L_S(n) - 1 (Proposition 8.1 + Theorem A): showing L_S(n) <= 1 + V_1(n)
+    for all n, hence L_S(n) - 1 <= 2 * n / 2^(floor(logStar n / 4)) whenever logStar n >= 16.
+    An explicit minimax equivalence bridge (Q2Q3.FCBridge) identifies FormalConjectures' fuelled
+    minimax definitions Erdos872.L and Erdos872.L_S with Erdos872R177.L and Erdos872R177.Q2Q3.L_S
+    for all n. All four challenge theorems use only the standard axioms propext, Classical.choice,
+    and Quot.sound.
+  authors:
+    - "YEH LI WEI (GitHub: YeiSimon)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "YEH LI WEI (GitHub: YeiSimon)"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B83", "05C57", "91A46"]
+
+sources:
+  - title: "Erdős Problem #872"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Thomas Bloom"
+        role: "editor"
+    id: "https://www.erdosproblems.com/872"
+    type: "other"
+    location: "https://www.erdosproblems.com/872"
+    relationship: "background"
+    note: "Problem list entry for Erdős Problem 872 (primitive-set saturation game on {2, ..., n})."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #872 Forum Discussion"
+    contributors:
+      - name: "old-bielefelder"
+        role: "author"
+    id: "https://www.erdosproblems.com/forum/thread/872"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/forum/thread/872"
+    relationship: "builds-on"
+    note: >-
+      Establishes the Prolonger-first and Shortener-first turn conventions and records the
+      top-prime-power injection argument for the pi(n) lower bound, which our prime-band race
+      extends to pi(n) + floor((pi(n/3) - pi(n/6)) / 2) and pi(n) + floor((pi(n/5) - pi(n/6) - 1) / 2).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Independence and domination in divisor graph and mod-difference graphs"
+    authors:
+      - "S. Elsakhawy"
+    id: "J. Egyptian Math. Soc. 31 (2023)"
+    type: "paper"
+    relationship: "background"
+    note: "Theorem 2.3(i) proves the baseline pi(n) lower bound for maximal primitive subsets of {2, ..., n}."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Effective rate and prime-band bounds for Erdős Problem 872"
+    authors:
+      - "YEH LI WEI (GitHub: YeiSimon)"
+    id: "https://github.com/YeiSimon/erdos872-lean"
+    type: "original-proof"
+    location: "https://github.com/YeiSimon/erdos872-lean"
+    relationship: "formalizes"
+    note: >-
+      Original formal proofs of Theorem A (explicit effective rate for L(n) = o(n) via Mertens
+      and Rankin-tail tower recursion), Proposition 7.1 (Prolonger-first prime-band lower bound),
+      Proposition 8.1 (L_S(n) <= 1 + V_1(n)), Proposition 8.2 (Shortener-first prime-band lower
+      bound), and the minimax equivalence bridge to FormalConjectures' Erdos872 definitions.
+    license: "Apache-2.0"
+    author_endorsement: "authored"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/872.lean"
+    relationship: "builds-on"
+    note: >-
+      All base game definitions (IsPrimitive, GamePos, legalMoves, applyMove, startPos,
+      gameValueAux, gameLength, L) are copied verbatim from FormalConjectures/ErdosProblems/872.lean,
+      and our four theorems are formulated directly over those definitions plus L_S, towerE, and logStar.
+  - id: "https://github.com/xa8zz/erdos-harness"
+    relationship: "builds-on"
+    note: >-
+      Depends on Om Buddhdev's Erdos872R177 formalization of the robust game value V(m, n) and the
+      saddle-point reduction L(n) <= V(1, n), ported to Lean 4 v4.36.0 and the Lean module system
+      in YeiSimon/erdos-harness (commit f98762dcdba189b990a35293fd0ca0b3f45413ba).
+
+status:
+  scope: >-
+    Formalizes and proves all four quantitative lower and upper bound theorems for Erdős Problem 872
+    (Prolonger-first and Shortener-first prime-band lower bounds for n >= 36, and effective
+    2n / 2^(floor(logStar n / 4)) upper bounds for logStar n >= 16) with zero sorry and zero
+    custom axioms. The exact asymptotic order of L(n) between (1 + 1/12 - o(1)) n / log n and
+    o(n) remains open and is not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted Lean 4 formalization using Claude Code agents, checked with Lean 4 v4.36.0,
+        Mathlib, and lake comparator with bundled independent kernels (nanoda_bin and con-ron).
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux build server (sp1)"
+      prompting_notes: >-
+        Human-directed modularization across ThmA (explicit Mertens bound, Rankin tail, one-level
+        density recursion, and tower iteration) and Q2Q3 (unified prime-band race for Prolonger-first
+        and Shortener-first games, Shortener upper bound via V_1(n), and equivalence bridge to
+        FormalConjectures' fuelled minimax definitions), with human oversight and publication approval.
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean 4 proofs were developed with AI agent assistance (Claude Code / Claude Opus 5.5)
+    under the direction of YEH LI WEI. Mathematical soundness is verified by the Lean 4 kernel
+    and Comparator's independent kernels.
+
+fidelity:
+  divergences: >-
+    None in any of the four compared theorem statements or their definitions: IsPrimitive, GamePos,
+    legalMoves, applyMove, startPos, gameValueAux, gameLength, and L match
+    FormalConjectures/ErdosProblems/872.lean verbatim, and L_S, towerE, and logStar are defined
+    identically in Challenge.lean and Solution.lean. Note that shortener_band_lower states the
+    sharpened bound pi(n) + floor((pi(n/5) - pi(n/6) - 1) / 2) <= L_S(n) (prop_8_2_sharp), which
+    immediately implies the -1 outer form prop_8_2.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified via clean lake build on Lean 4 v4.36.0, #print axioms confirming only propext,
+    Classical.choice, and Quot.sound for all four theorems, and lake comparator verification with
+    nanoda_bin and con-ron against Challenge.lean.
+
+alignment:
+  namespace: "Erdos872"
+  statements:
+    - source: "Proposition 7.1 (Prolonger-first prime-band lower bound)"
+      lean: "Erdos872.erdos_872.variants.prolonger_band_lower"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: for all n >= 36, Nat.primeCounting n + (Nat.primeCounting (n / 3) - Nat.primeCounting (n / 6)) / 2 <= L n."
+    - source: "Sharpened Proposition 8.2 (Shortener-first prime-band lower bound)"
+      lean: "Erdos872.erdos_872.variants.shortener_band_lower"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: for all n >= 36, Nat.primeCounting n + (Nat.primeCounting (n / 5) - Nat.primeCounting (n / 6) - 1) / 2 <= L_S n."
+    - source: "Theorem A (Effective rate upper bound for L(n))"
+      lean: "Erdos872.erdos_872.variants.prolonger_tower_upper"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: for all n with 16 <= logStar n, (L n : ℝ) <= 2 * n / 2 ^ (logStar n / 4)."
+    - source: "Proposition 8.1 + Theorem A (Effective rate upper bound for L_S(n) - 1)"
+      lean: "Erdos872.erdos_872.variants.shortener_tower_upper"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: for all n with 16 <= logStar n, (L_S n : ℝ) - 1 <= 2 * n / 2 ^ (logStar n / 4)."
+
+acknowledgements: >-
+  Mathlib contributors, the google-deepmind/formal-conjectures project for the formal problem
+  statements and definitions, Om Buddhdev (xa8zz/erdos-harness) for the Erdos872R177 saddle-point
+  formalization, and the Erdős Problem #872 forum contributors.

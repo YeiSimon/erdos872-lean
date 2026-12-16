@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Mertens-type bounds with explicit constants (Erdős 872 Theorem A, Lemma 2.1)
@@ -22,6 +24,8 @@ The final constant `3 − log log 2 ≤ 337/100` reduces to `log 2 ≥ 173/250` 
 machine-checked by `norm_num` via the 10-digit bounds `2.7182818283 < e < 2.7182818286`.
 -/
 
+@[expose] public section
+
 namespace Erdos872R177.ThmA
 
 noncomputable section
@@ -40,7 +44,7 @@ theorem log_two_ge_173_250 : (173 / 250 : ℝ) ≤ Real.log 2 := by
   linarith
 
 /-- `log (250/173) ≤ 37/100`, from `(250/173)^100 ≤ (2.7182818283)^37 ≤ e^37`. -/
-private theorem log_250_173_le_37_100 : Real.log (250 / 173 : ℝ) ≤ 37 / 100 := by
+theorem log_250_173_le_37_100 : Real.log (250 / 173 : ℝ) ≤ 37 / 100 := by
   have he : (2.7182818283 : ℝ) ≤ Real.exp 1 := Real.exp_one_gt_d9.le
   have hpow : (250 / 173 : ℝ) ^ 100 ≤ (2.7182818283 : ℝ) ^ 37 := by norm_num
   have htot : (250 / 173 : ℝ) ^ 100 ≤ (Real.exp 1 : ℝ) ^ 37 :=
@@ -122,7 +126,7 @@ theorem sum_log_div_prime_le (n : ℕ) (hn : 2 ≤ n) :
         ∏ q ∈ k.factorization.support, q ^ k.factorization q :=
       Finset.prod_dvd_prod_of_subset _ _ _ hsub
     have step3 : ∏ q ∈ k.factorization.support, q ^ k.factorization q = k :=
-      Nat.factorization_prod_pow_eq_self hk0
+      Nat.prod_factorization_pow_eq_self hk0
     exact step1.trans (step2.trans (by rw [step3]))
   -- Swap the sums and bound termwise by `log k`.
   have hperk : ∀ k ∈ Finset.Ioc 0 n,
@@ -200,7 +204,7 @@ theorem sum_log_div_prime_le (n : ℕ) (hn : 2 ≤ n) :
 /-! ### Helpers for E3 -/
 
 /-- A sum over `Icc 0 m` equals the sum over `Icc 2 m` when the `0`- and `1`-terms vanish. -/
-private theorem ite_sum_Icc0_eq (m : ℕ) (hm : 2 ≤ m) {F : ℕ → ℝ} (h0 : F 0 = 0) (h1 : F 1 = 0) :
+theorem ite_sum_Icc0_eq (m : ℕ) (hm : 2 ≤ m) {F : ℕ → ℝ} (h0 : F 0 = 0) (h1 : F 1 = 0) :
     ∑ n ∈ Finset.Icc 0 m, F n = ∑ n ∈ Finset.Icc 2 m, F n := by
   have hkey : Finset.Icc 0 m = insert 0 (insert 1 (Finset.Icc 2 m)) := by
     ext j
@@ -219,7 +223,7 @@ private theorem ite_sum_Icc0_eq (m : ℕ) (hm : 2 ≤ m) {F : ℕ → ℝ} (h0 :
   ring
 
 /-- E2 in the ite-`Icc 0` form used by Abel summation. -/
-private theorem sum_log_div_prime_le_ite (m : ℕ) (hm : 2 ≤ m) :
+theorem sum_log_div_prime_le_ite (m : ℕ) (hm : 2 ≤ m) :
     ∑ n ∈ Finset.Icc 0 m, (if n.Prime then (Real.log n : ℝ) / n else 0)
       ≤ Real.log m + Real.log 4 := by
   rw [ite_sum_Icc0_eq m hm (F := fun n => if n.Prime then (Real.log n : ℝ) / n else 0)
@@ -228,7 +232,7 @@ private theorem sum_log_div_prime_le_ite (m : ℕ) (hm : 2 ≤ m) :
 
 /-- `∫ 1/(t·log t) = log log b − log log a` on `1 < a ≤ b` (copied from the r177
 development's `A3/PrimeReciprocal.lean`). -/
-private theorem integral_one_div_mul_log {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
+theorem integral_one_div_mul_log {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     (∫ t in a..b, 1 / (t * Real.log t)) =
       Real.log (Real.log b) - Real.log (Real.log a) := by
   let f : ℝ → ℝ := fun t ↦ Real.log (Real.log t)
@@ -276,7 +280,7 @@ private theorem integral_one_div_mul_log {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     _ = Real.log (Real.log b) - Real.log (Real.log a) := by rfl
 
 /-- `∫ 1/(t·log²t) = 1/log a − 1/log b` on `1 < a ≤ b` (antiderivative `−(log t)⁻¹`). -/
-private theorem integral_one_div_mul_log_sq {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
+theorem integral_one_div_mul_log_sq {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     (∫ t in a..b, 1 / (t * Real.log t ^ 2)) = 1 / Real.log a - 1 / Real.log b := by
   let f : ℝ → ℝ := fun t ↦ -(Real.log t)⁻¹
   let f' : ℝ → ℝ := fun t ↦ 1 / (t * Real.log t ^ 2)
@@ -325,7 +329,7 @@ private theorem integral_one_div_mul_log_sq {a b : ℝ} (ha : 1 < a) (hb : 1 < b
 /-! ### E3: Mertens' second theorem, explicit -/
 
 /-- For primes, the `Icc 0 m` and `Icc 2 m` filter sets agree. -/
-private theorem primeFilter_Icc0_eq_Icc2 (m : ℕ) :
+theorem primeFilter_Icc0_eq_Icc2 (m : ℕ) :
     (Finset.Icc 0 m).filter (fun p => p.Prime) = (Finset.Icc 2 m).filter (fun p => p.Prime) := by
   ext j
   simp only [Finset.mem_filter, Finset.mem_Icc]
@@ -400,9 +404,8 @@ theorem primeReciprocalSum_le_loglog (x : ℝ) (hx : 2 ≤ x) :
     have ht0 : t ≠ 0 := by linarith
     have hlog0 : Real.log t ≠ 0 := Real.log_ne_zero_of_pos_of_ne_one (by linarith) (by linarith)
     exact ((Real.hasDerivAt_log ht0).inv hlog0).differentiableAt
-  have hderivEq : deriv (fun t : ℝ => (Real.log t)⁻¹) = fun t : ℝ => -t⁻¹ / Real.log t ^ 2 := by
-    funext t
-    exact Real.deriv_inv_log
+  have hderivEq : deriv (fun t : ℝ => (Real.log t)⁻¹) = fun t : ℝ => -t⁻¹ / Real.log t ^ 2 :=
+    Real.deriv_inv_log
   have hf_int : MeasureTheory.IntegrableOn (deriv fun t : ℝ => (Real.log t)⁻¹)
       (Set.Icc 2 x) MeasureTheory.volume := by
     rw [hderivEq]

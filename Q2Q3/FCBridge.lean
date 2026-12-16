@@ -1,6 +1,8 @@
-import Q2Q3.FC872Port
-import Q2Q3.Upper
-import ThmA.Final
+module
+
+public import Q2Q3.FC872Port
+public import Q2Q3.Upper
+public import ThmA.Final
 
 /-!
 # Equivalence Bridge between `FormalConjectures`' `Erdos872` and `Erdos872R177`
@@ -21,6 +23,8 @@ and transports Theorem A and Proposition 8.1 directly to `Erdos872.L` and
 * `fc_L_S_sub_one_le_tower` — `(Erdos872.L_S n : ℝ) - 1 ≤ 2 * n / 2 ^ (logStar n / 4)`
 * `fc_L_S_natSub_one_le_tower` — `((Erdos872.L_S n - 1 : ℕ) : ℝ) ≤ 2 * n / 2 ^ (logStar n / 4)`
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.Q2Q3.FCBridge
 

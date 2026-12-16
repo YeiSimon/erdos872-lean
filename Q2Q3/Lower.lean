@@ -1,6 +1,8 @@
-import Erdos872R177.OriginalValue
-import Q2Q3.Upper
-import Mathlib.NumberTheory.PrimeCounting
+module
+
+public import Erdos872R177.OriginalValue
+public import Q2Q3.Upper
+public import Mathlib.NumberTheory.PrimeCounting
 
 /-!
 # Propositions 7.1 (Q2) and 8.2 (Q3 Lower Bound) for `Erdos872R177.L` and `L_S`
@@ -17,6 +19,8 @@ race theorem):
 * `prop_8_2` — for `n ≥ 36`,
   `Nat.primeCounting n + (Nat.primeCounting (n / 5) - Nat.primeCounting (n / 6)) / 2 - 1 ≤ L_S n`.
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.Q2Q3
 
@@ -500,7 +504,7 @@ theorem race_lower_bound {n : ℕ} (cfg : BandConfig n) (m : ℕ) :
       primeCount n + m / 2 ≤ A.card + originalValue who (remBoard n A) := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro who A hk hA hbu hbv hinv
     obtain ⟨wu, hwu, hdu, hneu⟩ := hbu
     obtain ⟨wv, hwv, hdv, hnev⟩ := hbv

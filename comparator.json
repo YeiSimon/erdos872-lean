@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos872.erdos_872.variants.prolonger_band_lower",
+    "Erdos872.erdos_872.variants.shortener_band_lower",
+    "Erdos872.erdos_872.variants.prolonger_tower_upper",
+    "Erdos872.erdos_872.variants.shortener_tower_upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

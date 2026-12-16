@@ -1,4 +1,6 @@
-import OMA.PrimeFloor
+module
+
+public import OMA.PrimeFloor
 
 /-!
 # Propositions 7.1 (Q2) and 8.2 (Q3 Lower Bound) on top of `OMA.PrimeFloor`
@@ -19,6 +21,8 @@ This file proves the finite lower bounds for Erdős Problem 872 Q2 and Q3 for
   `π(n) + ⌊(π(n/5) - π(n/6) - 1) / 2⌋ ≤ L_S n` and
   `π(n) + ⌊(π(n/5) - π(n/6)) / 2⌋ - 1 ≤ L_S n`.
 -/
+
+@[expose] public section
 
 namespace OMA.Erdos872Q2Q3
 

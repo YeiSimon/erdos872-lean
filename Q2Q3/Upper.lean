@@ -1,7 +1,9 @@
-import Erdos872R177.OriginalValue
-import Erdos872R177.Bridge
-import ThmA.Final
-import Mathlib.NumberTheory.Bertrand
+module
+
+public import Erdos872R177.OriginalValue
+public import Erdos872R177.Bridge
+public import ThmA.Final
+public import Mathlib.NumberTheory.Bertrand
 
 /-!
 # Proposition 8.1 (Q3 Upper Bound): `L_S(n) ≤ 1 + V₁(n)` and Theorem A for `L_S(n) - 1`
@@ -20,6 +22,8 @@ modifying any existing file):
 * `L_S_sub_one_le_tower` / `L_S_natSub_one_le_tower` — Theorem A holds for
   `L_S(n) - 1`.
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.Q2Q3
 

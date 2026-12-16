@@ -1,6 +1,8 @@
-import Mathlib
-import ThmA.Master
-import ThmA.Numeric
+module
+
+public import Mathlib
+public import ThmA.Master
+public import ThmA.Numeric
 
 /-!
 # E8: one level of the recursion at the Theorem-A schedule
@@ -22,6 +24,8 @@ exceptional-set bound to the board `m` with the parameters computed from `N`
 divides by `m`, bounds each error term by its value at `N`, and takes the
 supremum over `m ≥ N`.
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.ThmA
 

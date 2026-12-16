@@ -1,8 +1,10 @@
-import Mathlib
-import ThmA.Mertens
-import ThmA.Numeric
-import ThmA.LargePrefix
-import Erdos872R177.A3.ExceptionalSet
+module
+
+public import Mathlib
+public import ThmA.Mertens
+public import ThmA.Numeric
+public import ThmA.LargePrefix
+public import Erdos872R177.A3.ExceptionalSet
 
 /-!
 # E6a/E7: the small-prefix error and the exceptional-set bound (Prop 2.4 at γ = 1/2)
@@ -23,6 +25,8 @@ fully explicit constants, on top of the r177 fork:
 
 The pen's hypothesis `δ < 1` is not needed for the cardinality bound.
 -/
+
+@[expose] public section
 
 namespace Erdos872R177.ThmA
 
