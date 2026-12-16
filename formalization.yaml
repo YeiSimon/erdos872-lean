@@ -60,7 +60,7 @@ sources:
     id: "https://www.erdosproblems.com/forum/thread/872"
     type: "web discussion"
     location: "https://www.erdosproblems.com/forum/thread/872"
-    relationship: "builds-on"
+    relationship: "background"
     note: >-
       Establishes the Prolonger-first and Shortener-first turn conventions and records the
       top-prime-power injection argument for the pi(n) lower bound, which our prime-band race
@@ -82,14 +82,14 @@ sources:
     id: "https://github.com/YeiSimon/erdos872-lean"
     type: "original-proof"
     location: "https://github.com/YeiSimon/erdos872-lean"
-    relationship: "formalizes"
+    relationship: "other"
     note: >-
       Original formal proofs of Theorem A (explicit effective rate for L(n) = o(n) via Mertens
       and Rankin-tail tower recursion), Proposition 7.1 (Prolonger-first prime-band lower bound),
       Proposition 8.1 (L_S(n) <= 1 + V_1(n)), Proposition 8.2 (Shortener-first prime-band lower
       bound), and the minimax equivalence bridge to FormalConjectures' Erdos872 definitions.
     license: "Apache-2.0"
-    author_endorsement: "authored"
+    author_endorsement: "participated"
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/872.lean"
