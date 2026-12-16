@@ -1,0 +1,22 @@
+name = "erdos872_bounds"
+version = "0.1.0"
+defaultTargets = ["ThmA", "Q2Q3"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.28.0"
+
+[[require]]
+name = "Erdos872R177"
+git = "https://github.com/xa8zz/erdos-harness.git"
+rev = "8d0da3cd6495dd1f5cad36f4a74a0ddcbf460976"
+subDir = "erdos-872/lean/r177_verification"
+
+[[lean_lib]]
+name = "ThmA"
+globs = ["ThmA.+"]
+
+[[lean_lib]]
+name = "Q2Q3"
+globs = ["Q2Q3.+"]

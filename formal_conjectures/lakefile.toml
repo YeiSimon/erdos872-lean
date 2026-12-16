@@ -1,0 +1,12 @@
+name = "erdos872_fc_lower"
+version = "0.1.0"
+defaultTargets = ["OMA"]
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures.git"
+rev = "f35ed296fa0afc69dbb1706cc6f8f0120698d24e"
+
+[[lean_lib]]
+name = "OMA"
+globs = ["OMA.+"]

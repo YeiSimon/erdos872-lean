@@ -1,0 +1,6 @@
+n= 36 pi=11 |B3|= 2 |B5|= 1 b71=12 min_sim_L=13 b82+=11 min_sim_LS=12 ALL PASS
+n= 42 pi=13 |B3|= 2 |B5|= 0 b71=14 min_sim_L=15 b82+=13 min_sim_LS=14 ALL PASS
+n= 65 pi=18 |B3|= 4 |B5|= 2 b71=20 min_sim_L=21 b82+=18 min_sim_LS=20 ALL PASS
+n=100 pi=25 |B3|= 5 |B5|= 2 b71=27 min_sim_L=28 b82+=25 min_sim_LS=27 ALL PASS
+n=200 pi=46 |B3|= 7 |B5|= 1 b71=49 min_sim_L=50 b82+=46 min_sim_LS=47 ALL PASS
+n=300 pi=62 |B3|=10 |B5|= 2 b71=67 min_sim_L=68 b82+=62 min_sim_LS=64 ALL PASS

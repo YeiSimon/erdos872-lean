@@ -1,0 +1,10 @@
+.lake/
+formal_conjectures/.lake/
+build/
+*.olean
+*.ilean
+*.trace
+__pycache__/
+*.pyc
+numerics/minimax_iso
+.DS_Store
