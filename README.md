@@ -68,6 +68,25 @@ theorem Erdos872R177.Q2Q3.prop_8_2_sharp (n : ℕ) (hn : 36 ≤ n) :
 
 theorem Erdos872R177.Q2Q3.prop_8_2 (n : ℕ) (hn : 36 ≤ n) :
     Nat.primeCounting n + (Nat.primeCounting (n / 5) - Nat.primeCounting (n / 6)) / 2 - 1 ≤ L_S n
+
+-- Q2Q3/FCBridge.lean (equivalence with FormalConjectures' fuelled minimax definitions)
+theorem Erdos872R177.Q2Q3.FCBridge.fc_L_eq_r177_L (n : ℕ) :
+    Erdos872.L n = Erdos872R177.L n
+
+theorem Erdos872R177.Q2Q3.FCBridge.fc_L_S_eq_r177_L_S (n : ℕ) :
+    Erdos872.L_S n = Erdos872R177.Q2Q3.L_S n
+
+theorem Erdos872R177.Q2Q3.FCBridge.fc_L_le_tower (n : ℕ) (hk : 16 ≤ ThmA.logStar n) :
+    (Erdos872.L n : ℝ) ≤ 2 * n / 2 ^ (ThmA.logStar n / 4)
+
+theorem Erdos872R177.Q2Q3.FCBridge.fc_L_S_le_one_add_V_one (n : ℕ) :
+    Erdos872.L_S n ≤ 1 + V 1 n
+
+theorem Erdos872R177.Q2Q3.FCBridge.fc_L_S_sub_one_le_tower (n : ℕ) (hk : 16 ≤ ThmA.logStar n) :
+    (Erdos872.L_S n : ℝ) - 1 ≤ 2 * n / 2 ^ (ThmA.logStar n / 4)
+
+theorem Erdos872R177.Q2Q3.FCBridge.fc_L_S_natSub_one_le_tower (n : ℕ) (hk : 16 ≤ ThmA.logStar n) :
+    ((Erdos872.L_S n - 1 : ℕ) : ℝ) ≤ 2 * n / 2 ^ (ThmA.logStar n / 4)
 ```
 
 ### `formal_conjectures/` subpackage (`OMA/`, Lean `v4.33.1`)
@@ -122,6 +141,8 @@ The two upstream dependencies target different Lean/Mathlib releases (`v4.28.0` 
 ├── Q2Q3/
 │   ├── Upper.lean               # Prop 8.1 (L_S ≤ 1 + V₁) and Thm A for L_S - 1
 │   ├── Lower.lean               # Prop 7.1 and Prop 8.2 for Erdos872R177.L / L_S
+│   ├── FC872Port.lean           # Verbatim Apache-2.0 port of FormalConjectures 872.lean defs
+│   ├── FCBridge.lean            # fc_L_eq_r177_L, fc_L_S_eq_r177_L_S, Theorem A for Erdos872.L / L_S
 │   └── Audit.lean               # #print axioms for all root theorems
 ├── formal_conjectures/          # Subpackage against google-deepmind/formal-conjectures
 │   ├── lean-toolchain           # leanprover/lean4:v4.33.1
@@ -192,6 +213,12 @@ Clean builds verify zero `sorry`, zero `admit`, zero `native_decide`, zero custo
 'Erdos872R177.Q2Q3.L_S_natSub_one_le_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos872R177.Q2Q3.prop_8_2_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos872R177.Q2Q3.prop_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos872R177.Q2Q3.FCBridge.fc_L_eq_r177_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos872R177.Q2Q3.FCBridge.fc_L_S_eq_r177_L_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos872R177.Q2Q3.FCBridge.fc_L_le_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos872R177.Q2Q3.FCBridge.fc_L_S_le_one_add_V_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos872R177.Q2Q3.FCBridge.fc_L_S_sub_one_le_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos872R177.Q2Q3.FCBridge.fc_L_S_natSub_one_le_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ### `cd formal_conjectures && lake env lean OMA/Q2Q3Audit.lean` (Lean `v4.33.1`)
@@ -213,7 +240,7 @@ Clean builds verify zero `sorry`, zero `admit`, zero `native_decide`, zero custo
 
 ## Credits, Upstream Dependencies, and Licensing
 
-All original files in this repository are licensed under the **Apache License 2.0** (see [`LICENSE`](LICENSE)), matching Mathlib and `google-deepmind/formal-conjectures`. Upstream dependencies are fetched by pinned Git commit via `lakefile.toml` rather than vendored:
+All original files in this repository are licensed under the **Apache License 2.0** (see [`LICENSE`](LICENSE)), matching Mathlib and `google-deepmind/formal-conjectures`. `Q2Q3/FC872Port.lean` carries the original Apache-2.0 copyright header of The Formal Conjectures Authors for the verbatim port of lines 39–153 of `FormalConjectures/ErdosProblems/872.lean` (`f35ed296`). All other upstream dependencies are fetched by pinned Git commit via `lakefile.toml` rather than vendored:
 
 | Dependency | Repository | Pinned Commit / Version | License | Role |
 |---|---|---|---|---|
