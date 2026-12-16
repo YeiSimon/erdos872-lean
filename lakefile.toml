@@ -1,15 +1,9 @@
 name = "erdos872_bounds"
 version = "0.1.0"
-defaultTargets = ["Challenge", "ThmA", "Q2Q3", "Solution"]
+defaultTargets = ["Challenge", "Erdos872R177", "ThmA", "Q2Q3", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
-
-[[require]]
-name = "Erdos872R177"
-git = "https://github.com/YeiSimon/erdos-harness.git"
-rev = "f98762dcdba189b990a35293fd0ca0b3f45413ba"
-subDir = "erdos-872/lean/r177_verification"
 
 [[require]]
 name = "mathlib"
@@ -21,6 +15,9 @@ name = "Challenge"
 roots = ["Challenge"]
 [lean_lib.leanOptions]
 warn.sorry = false
+
+[[lean_lib]]
+name = "Erdos872R177"
 
 [[lean_lib]]
 name = "ThmA"

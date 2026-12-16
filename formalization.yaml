@@ -101,9 +101,10 @@ related_formalizations:
   - id: "https://github.com/xa8zz/erdos-harness"
     relationship: "builds-on"
     note: >-
-      Depends on Om Buddhdev's Erdos872R177 formalization of the robust game value V(m, n) and the
-      saddle-point reduction L(n) <= V(1, n), ported to Lean 4 v4.36.0 and the Lean module system
-      in YeiSimon/erdos-harness (commit f98762dcdba189b990a35293fd0ca0b3f45413ba).
+      Builds on Om Buddhdev's MIT-licensed Erdos872R177 formalization of the robust game value
+      V(m, n) and the saddle-point reduction L(n) <= V(1, n) (commit
+      8d0da3cd6495dd1f5cad36f4a74a0ddcbf460976), vendored into Erdos872R177/ (preserving the MIT
+      notice in Erdos872R177/NOTICE.txt) and ported to Lean 4 v4.36.0 and the Lean module system.
 
 status:
   scope: >-
